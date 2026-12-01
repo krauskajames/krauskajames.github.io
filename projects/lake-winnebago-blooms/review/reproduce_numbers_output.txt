@@ -1,0 +1,80 @@
+==============================================================================
+PART 1. WHAT THE PAGE STATES
+==============================================================================
+Rows in file: 466.  Clear days used (clear_frac >= 0.5, both strips present): 250
+Date range: 2017-06-10 to 2026-09-29
+
+By the direction the wind came from (3-day mean wind, 45-degree sectors):
+  from days  east higher   95% interval  mean gap median gap
+  W      50          80%     67-89%      +11.8      +7.9
+  SW     61          77%     65-86%       +9.9      +4.6
+  S      28          68%     49-82%       +8.6      +3.6
+  NW     22          45%     27-65%       +1.9      -0.4
+  N      12          58%     32-81%       +1.1      +0.2
+  SE     20          55%     34-74%       +0.3      +0.5
+  E      21          38%     21-59%       -1.1      -0.6
+  NE     36          25%     14-41%       -4.4      -4.1
+
+Bias check (east-west wind component u, m/s; u > 0 blows toward the east shore):
+  u >= 1 (from the west side)    n= 92  east higher  78%  (95% 69-85%)  median gap  +6.0
+  |u| < 0.5 (almost none)        n= 55  east higher  65%  (95% 52-77%)  median gap  +2.5
+  u <= -1 (from the east side)   n= 48  east higher  25%  (95% 15-39%)  median gap  -3.1
+  all clear days                 n=250  east higher  60%  (95% 54-66%)  median gap  +1.5
+
+Spearman(u, east minus west) = 0.44;  linear r^2 = 0.11
+Median east strip 25.4, west strip 23.2 mg/m3
+
+==============================================================================
+PART 2. EXTRA CHECKS FOR THIS REVIEW (not on the page)
+==============================================================================
+
+2a. Is the gap just bigger when the whole lake is greener?  Use log(east/west) instead of east minus west.
+  Spearman(u, log ratio) = 0.45  (n=250)
+  Spearman(lake median, east minus west) = 0.29
+  Spearman(lake median, u) = 0.05
+
+2b. Season. Month by month: days, share with a westerly component, share east higher, Spearman(u, gap).
+  month 06: n= 60  westerly  60%  east higher  50%  Spearman +0.29
+  month 07: n= 71  westerly  66%  east higher  66%  Spearman +0.52
+  month 08: n= 61  westerly  62%  east higher  62%  Spearman +0.46
+  month 09: n= 58  westerly  59%  east higher  62%  Spearman +0.48
+
+2c. Year by year: does the relationship hold in each summer, or is it carried by one or two?
+  2017: n= 15  Spearman +0.46   west-side wind:  6 days, east higher 100%   east-side wind:  2 days, east higher  50%
+  2018: n= 24  Spearman +0.44   west-side wind:  7 days, east higher  71%   east-side wind:  6 days, east higher  17%
+  2019: n= 25  Spearman +0.61   west-side wind:  9 days, east higher  89%   east-side wind:  4 days, east higher  25%
+  2020: n= 30  Spearman +0.44   west-side wind: 17 days, east higher  59%   east-side wind:  3 days, east higher   0%
+  2021: n= 26  Spearman +0.28   west-side wind: 10 days, east higher  80%   east-side wind:  2 days, east higher  50%
+  2022: n= 28  Spearman +0.56   west-side wind: 12 days, east higher  75%   east-side wind:  4 days, east higher   0%
+  2023: n= 25  Spearman +0.33   west-side wind:  5 days, east higher  80%   east-side wind:  8 days, east higher  62%
+  2024: n= 23  Spearman +0.38   west-side wind:  8 days, east higher  88%   east-side wind:  2 days, east higher   0%
+  2025: n= 24  Spearman +0.63   west-side wind:  5 days, east higher 100%   east-side wind:  8 days, east higher  25%
+  2026: n= 30  Spearman +0.57   west-side wind: 13 days, east higher  77%   east-side wind:  9 days, east higher  11%
+  Leave one year out, Spearman(u, gap): 2017 0.45, 2018 0.44, 2019 0.42, 2020 0.47, 2021 0.46, 2022 0.44, 2023 0.44, 2024 0.45, 2025 0.44, 2026 0.42
+
+2d. Cloud threshold. Same test with stricter 'clear' definitions.
+  clear_frac >= 0.50: n=250  all days east higher  60%  W wind 50 days  80%  NE wind 36 days  25%  Spearman 0.44
+  clear_frac >= 0.65: n=228  all days east higher  60%  W wind 48 days  79%  NE wind 32 days  25%  Spearman 0.42
+  clear_frac >= 0.80: n=199  all days east higher  59%  W wind 42 days  76%  NE wind 29 days  24%  Spearman 0.41
+  clear_frac >= 0.95: n=151  all days east higher  60%  W wind 27 days  81%  NE wind 24 days  25%  Spearman 0.42
+
+2e. Independence. Images are 2 to 5 days apart and the wind is a 3-day mean, so neighbouring days share wind and water.
+  Consecutive clear days within 5 days of each other: 185 pairs. Correlation of the gap from one to the next: 0.33
+  Pairs 2 days apart or less (their 3-day wind windows overlap): 70
+  Thinned to days at least 6 apart: n=124  Spearman 0.38  west-side wind 38 days east higher 74%  east-side wind 24 days east higher 29%
+
+2f. Permutation test that respects years: shuffle the wind among days within the same year and month, 5000 times.
+  Observed Spearman 0.44. Shuffles that reached it: 0 of 5000 (p about 0.0002 or less)
+
+2g. Wind speed. Does a stronger east-west wind give a bigger effect? (dose-response)
+  u from -9 to -2 m/s: n= 18  east higher  17%  median gap  -4.9
+  u from -2 to -1 m/s: n= 30  east higher  30%  median gap  -2.1
+  u from -1 to +0 m/s: n= 47  east higher  57%  median gap  +0.9
+  u from +0 to +1 m/s: n= 63  east higher  63%  median gap  +2.0
+  u from +1 to +2 m/s: n= 43  east higher  77%  median gap  +6.1
+  u from +2 to +9 m/s: n= 49  east higher  80%  median gap  +5.9
+
+2h. Data oddities worth a look.
+  clear_frac above 1.0 on 90 days (max 1.002); the numerator and the water count use slightly different pixel grids.
+  Days with a lake median but a missing strip: 27
+  Clear days per year: 2017 15, 2018 24, 2019 25, 2020 30, 2021 26, 2022 28, 2023 25, 2024 23, 2025 24, 2026 30
